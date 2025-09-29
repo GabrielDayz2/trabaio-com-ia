@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operações Especiais - Ares AeroDefense</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">ARES</a>
+            <ul>
+                <li><a href="index.html#hero">Início</a></li>
+                <li><a href="index.html#about">Sobre Nós</a></li>
+                <li><a href="index.html#thunderbolt">O A-10</a></li>
+                <li><a href="index.html#services">Serviços</a></li>
+                <li><a href="index.html#contact">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero" style="background-image: linear-gradient(rgba(0,0,0,0.6), var(--bg-color) 90%), url('https://media.defense.gov/2021/Feb/24/2002588147/1920/1080/0/210212-Z-AZ822-0242.JPG');">
+            <div class="container hero-content">
+                <h1>Operações Especiais</h1>
+                <p>Capacidade única para missões não convencionais.</p>
+            </div>
+        </section>
+
+        <section class="page-content hidden">
+            <div class="container content-grid">
+                <div class="content-text">
+                    <h2>Versatilidade em Ambientes Hostis</h2>
+                    <p>Quando a missão exige uma abordagem não convencional, o A-10 da Ares AeroDefense responde à chamada. Sua capacidade de operar a partir de pistas austeras, sua incrível resistência a danos e seu vasto arsenal o tornam um recurso inestimável para Forças de Operações Especiais. Atuamos em missões de reconhecimento armado, interdição e apoio direto que outras plataformas simplesmente não conseguem executar.</p>
+                     <h3>Escopo de Missão:</h3>
+                    <ul>
+                        <li>Apoio a equipes de operações especiais infiltradas.</li>
+                        <li>Reconhecimento armado em território negado.</li>
+                        <li>Busca e Resgate em Combate (CSAR).</li>
+                        <li>Operações a partir de locais de desdobramento avançado.</li>
+                    </ul>
+                </div>
+                <div class="content-image">
+                    <img src="https://media.defense.gov/2016/Sep/08/2001625078/-1/-1/0/160906-F-ZC102-003.JPG" alt="A-10 operando em ambiente desértico">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="hidden">
+        <div class="container">
+            <h2>Contato Estratégico</h2>
+            <p>Pronto para elevar sua capacidade tática? Fale com nossos especialistas.</p>
+            <a href="mailto:contato@aresaerodefense.com" class="cta-button">contato@aresaerodefense.com</a>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ares AeroDefense. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>

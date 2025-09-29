@@ -1,0 +1,316 @@
+/* --- GOOGLE FONTS --- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Orbitron:wght@700;900&display=swap');
+
+/* --- VARIÁVEIS DE COR --- */
+:root {
+    --bg-color: #02040a;
+    --primary-color: #00e1ff; /* Ciano Elétrico */
+    --secondary-color: #ff6600; /* Laranja Queimado */
+    --text-color: #dbeeff;
+    --ui-panel-color: rgba(10, 25, 47, 0.7); /* Azul escuro semi-transparente */
+    --border-color: rgba(0, 225, 255, 0.25);
+    --icon-bg-color: rgba(0, 225, 255, 0.1);
+}
+
+/* --- CONFIGURAÇÕES GERAIS E FUNDO AURORA --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+
+    /* Fundo Aurora Animado */
+    background: linear-gradient(320deg, rgba(2,0,36,1) 0%, rgba(5, 8, 13,1) 35%, rgba(0, 212, 255, 0.1) 100%), var(--bg-color);
+    background-size: 200% 200%;
+    animation: aurora-animation 15s ease infinite;
+}
+
+@keyframes aurora-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+h1, h2, h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: #ffffff;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px var(--primary-color);
+}
+
+/* --- CABEÇALHO "GLASSMORPHISM" --- */
+header {
+    background-color: rgba(10, 25, 47, 0.5);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-color);
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 2rem;
+    height: 80px;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.6rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 900;
+}
+
+nav ul a:hover, .logo:hover {
+    color: #fff;
+    text-shadow: 0 0 15px #fff;
+}
+
+/* ... (restante da navegação permanece similar) ... */
+nav ul { list-style: none; display: flex; gap: 2.5rem; margin: 0; }
+nav ul a { color: var(--text-color); text-decoration: none; font-size: 1rem; font-weight: 700; position: relative; transition: color 0.3s ease; }
+nav ul a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 50%; transform: translateX(-50%); background-color: var(--primary-color); transition: width 0.3s ease; }
+nav ul a:hover::after { width: 100%; }
+
+
+/* --- SEÇÃO HERO --- */
+#hero {
+    background-image: linear-gradient(rgba(0,0,0,0.7), var(--bg-color) 95%), url('https://c4.wallpaperflare.com/wallpaper/101/953/161/a-10-warthog-aircraft-military-military-aircraft-wallpaper-preview.jpg');
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 6rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--primary-color);
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    color: var(--text-color);
+}
+
+.cta-button {
+    background: linear-gradient(45deg, var(--primary-color), #85eaff);
+    color: #02040a;
+    padding: 1rem 3rem;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    border-radius: 5px;
+    border: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 0 25px var(--primary-color);
+}
+.cta-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 40px var(--primary-color), 0 0 15px #fff;
+}
+
+
+/* --- SEÇÕES GERAIS E DIVISOR CUSTOMIZADO --- */
+section {
+    padding: 8rem 0;
+    position: relative;
+}
+
+.section-divider::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+}
+
+section h2 {
+    font-size: 3rem;
+    margin-bottom: 4rem;
+    text-align: center;
+}
+
+
+/* --- SEÇÃO THUNDERBOLT --- */
+.thunderbolt-content {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 4rem;
+}
+.image-content img {
+    width: 100%;
+    border-radius: 10px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 0 30px rgba(0, 225, 255, 0.2);
+}
+
+
+/* --- SEÇÃO DE SERVIÇOS COM ÍCONES --- */
+.service-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+}
+
+.card {
+    background-color: var(--ui-panel-color);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 2.5rem;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efeito de scanline sutil */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 4px;
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px var(--border-color);
+    border-color: var(--primary-color);
+}
+
+.icon-container {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem auto;
+    background-color: var(--icon-bg-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center
+}
+/* --- ESTILOS ADICIONAIS PARA PÁGINAS INTERNAS --- */
+
+/* Hero Section das Páginas Internas */
+.page-hero {
+    height: 50vh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.page-hero h1 {
+    font-size: 4rem;
+    color: var(--primary-color);
+}
+
+.page-hero p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 1rem auto 0 auto;
+}
+
+/* Conteúdo Principal das Páginas Internas */
+.page-content {
+    background-color: rgba(2, 4, 10, 0.5);
+    padding: 6rem 0;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.content-image img {
+    width: 100%;
+    border-radius: 10px;
+    border: 2px solid var(--border-color);
+}
+
+.content-text h2 {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.content-text p {
+    line-height: 1.8;
+    color: #a7c0e0;
+    margin-bottom: 2rem;
+}
+
+.content-text ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.content-text ul li {
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    position: relative;
+    line-height: 1.6;
+}
+
+.content-text ul li::before {
+    content: '»';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* Links dos Cards de Serviço */
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block; /* Garante que o link ocupe todo o espaço do card */
+}
+
+/* Ajustes de Responsividade para Páginas Internas */
+@media (max-width: 992px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-hero h1 {
+        font-size: 2.5rem;
+    }
+}
