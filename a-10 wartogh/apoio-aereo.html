@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apoio Aéreo Aproximado (CAS) - Ares AeroDefense</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">ARES</a>
+            <ul>
+                <li><a href="index.html#hero">Início</a></li>
+                <li><a href="index.html#about">Sobre Nós</a></li>
+                <li><a href="index.html#thunderbolt">O A-10</a></li>
+                <li><a href="index.html#services">Serviços</a></li>
+                <li><a href="index.html#contact">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero" style="background-image: linear-gradient(rgba(0,0,0,0.6), var(--bg-color) 90%), url('https://www.thedrive.com/content/2020/07/A-10-HERO.jpg?quality=85');">
+            <div class="container hero-content">
+                <h1>Apoio Aéreo Aproximado (CAS)</h1>
+                <p>O poder de fogo decisivo, exatamente onde e quando é necessário.</p>
+            </div>
+        </section>
+
+        <section class="page-content hidden">
+            <div class="container content-grid">
+                <div class="content-text">
+                    <h2>Precisão Cirúrgica</h2>
+                    <p>O serviço de Apoio Aéreo Aproximado (CAS) da Ares AeroDefense é o padrão-ouro em proteção de forças terrestres. O A-10 Thunderbolt II, com sua robustez, capacidade de carga e o devastador canhão GAU-8 Avenger, é a plataforma ideal para neutralizar ameaças e garantir a segurança das tropas amigas em contato direto com o inimigo. Nossos pilotos são especialistas na integração com controladores aéreos avançados (JTACs) para entregar efeitos letais com precisão absoluta.</p>
+                    <h3>Capacidades Chave:</h3>
+                    <ul>
+                        <li>Letalidade superior contra alvos blindados e de infantaria.</li>
+                        <li>Alta capacidade de sobrevivência em ambientes de ameaça.</li>
+                        <li>Longo tempo de permanência sobre o campo de batalha (loiter time).</li>
+                        <li>Comunicação e integração direta com unidades em solo.</li>
+                    </ul>
+                </div>
+                <div class="content-image">
+                    <img src="https://media.defense.gov/2015/Nov/18/2001318042/1280/1280/0/151117-F-ZC102-003.JPG" alt="A-10 Thunderbolt II disparando seu canhão">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="hidden">
+        <div class="container">
+            <h2>Contato Estratégico</h2>
+            <p>Pronto para elevar sua capacidade tática? Fale com nossos especialistas.</p>
+            <a href="mailto:contato@aresaerodefense.com" class="cta-button">contato@aresaerodefense.com</a>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ares AeroDefense. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+    </script>
+
+</body>
+</html>

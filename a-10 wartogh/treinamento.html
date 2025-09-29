@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treinamento Aggressor - Ares AeroDefense</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">ARES</a>
+            <ul>
+                <li><a href="index.html#hero">Início</a></li>
+                <li><a href="index.html#about">Sobre Nós</a></li>
+                <li><a href="index.html#thunderbolt">O A-10</a></li>
+                <li><a href="index.html#services">Serviços</a></li>
+                <li><a href="index.html#contact">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero" style="background-image: linear-gradient(rgba(0,0,0,0.6), var(--bg-color) 90%), url('https://media.defense.gov/2017/Jun/29/2001770289/-1/-1/0/170622-F-ZF730-0062.JPG');">
+            <div class="container hero-content">
+                <h1>Treinamento de Adversário</h1>
+                <p>Forjando pilotos de elite contra ameaças realistas.</p>
+            </div>
+        </section>
+
+        <section class="page-content hidden">
+            <div class="container content-grid">
+                <div class="content-text">
+                    <h2>Doutrina Adversária Avançada</h2>
+                    <p>Nosso programa de treinamento Aggressor, utilizando o A-10 Thunderbolt II, oferece a simulação mais fiel de táticas, técnicas e procedimentos de forças aéreas adversárias. Submetemos os pilotos a cenários de combate aéreo de alta complexidade, forçando a tomada de decisão rápida e a aplicação de doutrina tática superior para garantir a vitória.</p>
+                    <h3>Fases do Programa:</h3>
+                    <ul>
+                        <li>Análise de Doutrina e Ameaças Globais.</li>
+                        <li>Simulação de Combate Aéreo Dissimilar (DACT).</li>
+                        <li>Integração em Exercícios de Larga Escala.</li>
+                        <li>Relatórios Pós-Ação (Debriefing) com Análise de Dados.</li>
+                    </ul>
+                </div>
+                <div class="content-image">
+                    <img src="https://media.defense.gov/2018/Aug/02/2001949169/-1/-1/0/180726-F-DL748-1501.JPG" alt="Pilotos em um briefing">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="hidden">
+        <div class="container">
+            <h2>Contato Estratégico</h2>
+            <p>Pronto para elevar sua capacidade tática? Fale com nossos especialistas.</p>
+            <a href="mailto:contato@aresaerodefense.com" class="cta-button">contato@aresaerodefense.com</a>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ares AeroDefense. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+    </script>
+
+</body>
+</html>
